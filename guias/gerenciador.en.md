@@ -42,7 +42,8 @@ Windows program that prepares a GameCube SD card for MGR Cube OS, our PT-BR Swis
   games to the folder the emulator reads. On the card each app lives in `apps/<folder>`, with `default.dol` and `opening.bnr`: it
   shows with a banner in Swiss and cubeboot. Apps already on the card can be edited too.
 - **System:** installs or updates Swiss under the name your console looks for (`ipl.dol`, `KUNAIGC/ipl.dol`, `AUTOEXEC.DOL` or `boot.dol`).
-  The file the in-game reset (A+Z+Start) uses to return to Swiss goes along. The page warns you
+  For CUBE ODE and GC Loader, it builds `boot.iso` on the spot, with your theme in it.
+  On the others, the file the in-game reset (A+Z+Start) uses to return to Swiss goes along. The page warns you
   when the file that starts the console is missing from the card.
 - **Swiss theme:** six built in, eight inspired by games and up to 48 of yours on the card. The console screen is shown beside them with your own games: click any part of it
   to change its colour. Title text, wallpaper, pictures, music and sounds can be changed too. The `.dol` with the theme is built by itself when writing;

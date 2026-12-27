@@ -2,6 +2,43 @@
 
 🇺🇸 **English** · 🇧🇷 [Português](NOTAS.md)
 
+## MGR Cube OS 0.3.35 (system 1.4)
+
+Now for the **CUBE ODE** too, with new game and cheats screens.
+
+![The game screen](imagens/en/jogo.png)
+
+### Devices
+
+- **CUBE ODE**: the Manager builds `boot.iso` on the spot, with your theme in it. Tested on one console. The **GC Loader** and others that start from `boot.iso` should work with the same file, untested by us. On **System**, choose **GC Loader, CUBE ODE and compatible (boot.iso)**.
+
+### On the console
+
+- **New game screen**: cover, info card, age rating, accessories the game supports, play time, cheats that are on and how many saves you have, with the date of the last one. START adds it to Favorites and Z makes the game load at startup, right away.
+- **New cheats screen**: the whole list on screen, with ON and OFF on every line. X shows only the ones that are on.
+- **Cheats per game revision**: a file of its own for each version of the disc, when the codes differ between them.
+- **Safe video mode**: if the TV can't show the mode you picked, the menu goes back by itself in 10 seconds.
+
+Some of these ideas came from [Indigo](https://github.com/spencernorton/indigo), another project based on Swiss.
+
+### How to update
+
+Open the Manager: it tells you there is a new version and updates itself. Then, on **System**, tick **Write MGR Cube OS to the card** and write. Games, saves and settings stay. For the age rating and the accessories to show up, the info cards need to be written again too, which the program does in the same plan.
+
+### Release files
+
+| File | What for |
+|---|---|
+| `MGR-Cube-OS-Gerenciador-0.3.35.exe` | The program that prepares the card. What most people need |
+| `MGR-Cube-OS-0.3.35-cartao.zip` | Just the system, to copy by hand |
+| `MGR-Cube-OS-0.3.35-cartao-ode.zip` | Just the system, for CUBE ODE and GC Loader |
+| `MGR-Cube-OS-PicoBoot-1.1.uf2` | Pico firmware, the same as in 0.3.32. Only if your card won't start |
+| `SHA256.txt` | To check the files |
+
+A [Maniaco Game Room](https://www.maniacogameroom.com.br/) project
+
+---
+
 ## MGR Cube OS 0.3.32 (system 1.4)
 
 Swiss PT-BR is now called **MGR Cube OS**. It is the project's biggest change: a new menu, and a Windows program that prepares the whole card.

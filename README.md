@@ -11,7 +11,7 @@
 </p>
 
 <p align="center">
-  <b>Versão atual: 0.3.32</b> (sistema 1.4) · <a href="../../releases/latest">Baixar</a> · <a href="MANUAL.md">Wiki</a> · <a href="NOTAS.md">O que mudou</a>
+  <b>Versão atual: 0.3.35</b> (sistema 1.4) · <a href="../../releases/latest">Baixar</a> · <a href="MANUAL.md">Wiki</a> · <a href="NOTAS.md">O que mudou</a>
 </p>
 
 <p align="center">
@@ -24,7 +24,7 @@ Um fork do [Swiss](https://github.com/emukidid/swiss-gc), o programa que abre jo
 
 ## 📥 Instalar
 
-1. Baixe o `MGR-Cube-OS-Gerenciador-0.3.32.exe` na [release mais recente](../../releases/latest) e abra. Não precisa instalar.
+1. Baixe o `MGR-Cube-OS-Gerenciador-0.3.35.exe` na [release mais recente](../../releases/latest) e abra. Não precisa instalar.
 2. Ponha o cartão SD (FAT32 ou exFAT) no PC e escolha-o no alto da janela.
 3. Em **Jogos**, adicione a sua pasta. Em **Sistema**, escolha como o seu console liga e marque **Gravar o MGR Cube OS no cartão**.
 4. Em **Gravar no cartão**, confira o plano e grave.
@@ -35,9 +35,9 @@ Prefere copiar à mão, ou já usa uma versão anterior? Veja [Instalar e atuali
 
 | Situação | Aparelhos |
 |---|---|
-| ✅ Testado | PicoBoot (Pico RP2040) com SD2SP2 |
-| 🟡 Na teoria já serve, sem teste nosso | PicoBoot em outras placas, KunaiGC, FlippyDrive, Action Replay com SDLoad e chips com gekkoboot (PicoLoader, Qoob, ViperGC) |
-| 🚧 Em desenvolvimento | GC Loader, Wiikey Fusion, WASP, WODE, DVD gravado, `boot.gci` para cartão de memória e Wii |
+| ✅ Testado | PicoBoot (Pico RP2040) com SD2SP2 e **CUBE ODE** |
+| 🟡 Na teoria já serve, sem teste nosso | GC Loader, PicoBoot em outras placas, KunaiGC, FlippyDrive, Action Replay com SDLoad e chips com gekkoboot (PicoLoader, Qoob, ViperGC) |
+| 🚧 Em desenvolvimento | Wiikey Fusion, WASP, WODE, DVD gravado, `boot.gci` para cartão de memória e Wii |
 
 O objetivo é atender todos os aparelhos que usam o Swiss. Veja [o arquivo de cada um](MANUAL.md#em-quais-aparelhos-funciona).
 

@@ -143,14 +143,16 @@ Ao pressionar **A** sobre um arquivo reconhecido, o Swiss decide o que fazer pel
 | `.mp3` | Abre o tocador de MP3 embutido |
 | Qualquer outra | "Tipo de arquivo desconhecido!", ou abre o menu **Gerenciar** se "Gerenciamento de Arquivos" estiver ligado |
 
-Depois de escolher um jogo bootável, aparece uma tela de confirmação (`info_game()`) com estas opções:
+Depois de escolher um jogo bootável, aparece a tela do jogo (`info_game()`). Ela mostra a ficha, o tempo jogado, a classificação de idade, os acessórios que o jogo aceita, quantos cheats estão ligados e quantos saves ele tem nos cartões, com a data do último. As opções:
 
 - **A** — Iniciar (ou "Inicialização Limpa" se configurado como padrão)
 - **L + A** — força uma **Inicialização Limpa** (reinício "seco", sem nenhum patch aplicado — útil para jogos sensíveis a modificações; restrições de região do jogo original voltam a valer)
 - **B** — Cancelar e voltar (desabilitado em dispositivos WODE, que não conseguem voltar)
 - **X** — Abre as configurações específicas daquele jogo (vídeo, controle e save)
-- **Y** — Abre o seletor de **Cheats**
-- **Z** — Alterna o favorito ⭐ daquele jogo específico
+- **Y** — Abre a tela de **Cheats**
+- **START** — Põe o jogo nos favoritos, ou tira
+- **Z** — Liga e desliga **Abrir ao ligar** (a ⭐ daquele jogo)
+- **L** — Abre o manual, quando há
 - **R** — Verifica a integridade do disco (checagem de CRC/hash), só aparece quando aplicável
 
 ---
@@ -353,7 +355,7 @@ Pressionando **B** no navegador, o foco vai para 6 ícones:
 
 | Opção | O que faz |
 |---|---|
-| **Modo de Vídeo do Swiss** | O modo de vídeo destes menus. Os jogos têm o deles, nas configurações do jogo. |
+| **Modo de Vídeo do Swiss** | O modo de vídeo destes menus. Os jogos têm o deles, nas configurações do jogo. Se a TV não mostrar nada, espere 10 segundos: volta sozinho ao modo de antes. |
 | **Compatibilidade AVE** | Define o modo de compatibilidade para o codificador de áudio/ vídeo utilizado.<br>AVE N-DOL - Envia PAL como NTSC 50<br>AVE P-DOL - Desativa o modo progressivo<br>CMPV-DOL - Ativa 1080i e 540p<br>GCDigital - Aplica filtragem de entrada na OSD<br>GCVideo - Aplica soluções gerais para o GCVideo (padrão)<br>AVE-RVL - Suporta 960i e 1152i sem o WiiVideo |
 | **Forçar Status DTV** | Não - Usa o sinal de detecção da Saída AV Digital (padrão)<br>Sim - Força a detecção em caso de falha de hardware<br>Por região - Facilita a transição entre configurações de TV SD/ED |
 | **Entrada HDMI RetroTINK-4K** | Para o modo de compatibilidade GCDigital:  Requer firmware FX-Framework versão 3.9.46.178 ou posterior  e firmware RetroTINK-4K versão 1.9.4 ou posterior, usando  o modo DV1-Direct.<br>Para o modo de compatibilidade GCVideo:  Requer firmware GCVideo-DVI versão 3.0 ou posterior. |
@@ -560,14 +562,17 @@ O IGR deixa o jogador segurar uma combinação de botões **durante o jogo** par
 
 ## 19. Cheats (motor WiiRD)
 
-![jogo-cheats](imagens/pt/jogo-cheats.png)
+![A tela de cheats](imagens/pt/jogo-cheats.png)
 
 - Arquivos de cheat ficam em `swiss/cheats/<ID-de-6-caracteres-do-jogo>.txt` (ex: `swiss/cheats/GPOP8D.txt`), no formato clássico WiiRD/GeckoOS: um nome de cheat seguido de pares de endereço/valor em hexadecimal.
-- **Acesso**: na tela de confirmação do jogo, pressione **Y** para abrir o seletor de cheats.
-  - **A** — ativa/desativa o cheat selecionado
-  - **X** — ativa/desativa a Depuração WiiRD
+- **Cheats de uma revisão só**: se existir `swiss/cheats/<ID>_v<100 + revisão>.txt` (ex: `GALE01_v102.txt` para a revisão 2), ele vale no lugar do arquivo comum. A revisão aparece na tela do jogo.
+- **Acesso**: na tela do jogo, pressione **Y** para abrir a tela de cheats.
+  - **A** — liga ou desliga o cheat selecionado
+  - **X** — mostra só os ligados, ou todos
+  - **L / R** — sobe ou desce uma página
+  - **Z** — avançado: a memória usada e o depurador WiiRD
   - **B** — volta
-  - A tela mostra quantos bytes de espaço os cheats ativos estão ocupando (o motor tem um limite de 8 KB) — se um cheat ultrapassar esse limite, ele é desativado automaticamente.
+  - Os cheats ligados cabem em 5.448 bytes. Quando um não cabe, a tela avisa e ele fica desligado.
 - As escolhas de quais cheats estão ligados ficam salvas por jogo (arquivo `.chtsel`), e são reaplicadas automaticamente no próximo boot se **Cheats Automáticos** estiver ligado (Configurações → Todos os Jogos).
 - **Depuração WiiRD** (Configurações → Desenvolvedor): inicia o jogo com o depurador de cheats pausado — usa mais memória, só recomendado para quem está desenvolvendo cheats.
 
@@ -666,7 +671,7 @@ Recurso próprio deste fork PT-BR: uma música em MP3 tocando em loop enquanto v
 | ![Frente, caixa 3D e disco](imagens/pt/gif-capas.gif) | ![O vídeo na Lista](imagens/pt/gif-lista.gif) |
 |---|---|
 | Frente, caixa 3D e disco | O vídeo na Lista |
-| ![O manual do jogo](imagens/pt/gif-manual.gif) | ![Teste de Controle](imagens/pt/gif-controle.gif) |
+| ![O manual do jogo](imagens/pt/gif-manual.gif) | ![Teste de Controle](imagens/pt/gif-controles.gif) |
 | O manual do jogo | Teste de Controle |
 | ![Carregando um jogo](imagens/pt/gif-carregando.gif) | ![Os temas](imagens/pt/gif-temas.gif) |
 | Carregando um jogo | Os temas |
@@ -704,37 +709,38 @@ Você precisa de um GameCube que já abra o Swiss e de um cartão em **FAT32** o
 
 ### Em quais aparelhos funciona
 
-O nosso objetivo é atender **todos os aparelhos que usam o Swiss**. O MGR Cube OS mantém o suporte do Swiss oficial a cada um deles, mas até agora só testamos em um console, com PicoBoot e SD2SP2.
+O nosso objetivo é atender **todos os aparelhos que usam o Swiss**. O MGR Cube OS mantém o suporte do Swiss oficial a cada um deles, mas até agora só testamos em dois consoles: um com PicoBoot e SD2SP2, outro com CUBE ODE.
 
 | Como o console liga | Situação | O que usar |
 |---|---|---|
 | PicoBoot no Pico (RP2040) | ✅ Testado | `ipl.dol` na raiz do cartão |
+| CUBE ODE | ✅ Testado | `boot.iso` na raiz do cartão |
+| GC Loader e outros aparelhos que ligam pelo `boot.iso` | 🟡 Deve funcionar | `boot.iso` na raiz |
 | PicoBoot no Pico W, Pico 2, Pico 2 W e RP2040-Zero | 🟡 Deve funcionar | `ipl.dol` na raiz, com o firmware que você já usa |
 | PicoLoader, Qoob Pro, Qoob SX e ViperGC, com o [gekkoboot](https://github.com/redolution/gekkoboot) gravado | 🟡 Deve funcionar | `ipl.dol` na raiz |
 | Exploit de save, com o gekkoboot no cartão de memória | 🟡 Deve funcionar | `ipl.dol` na raiz |
 | KunaiGC | 🟡 Deve funcionar | `ipl.dol` dentro da pasta `KUNAIGC` |
 | FlippyDrive | 🟡 Deve funcionar | `boot.dol` na raiz |
 | Action Replay com SDLoad | 🟡 Deve funcionar | `AUTOEXEC.DOL` na raiz |
-| GC Loader e compatíveis | 🚧 Em desenvolvimento | Falta o nosso `boot.iso` |
 | Wiikey Fusion e WASP | 🚧 Em desenvolvimento | Falta o nosso `.fzn` |
 | WODE e disco gravado (DVD) | 🚧 Em desenvolvimento | Faltam as nossas imagens `.iso` |
 | PicoLoader, Qoob Pro e ViperGC, direto na memória do chip | 🚧 Em desenvolvimento | Faltam os nossos arquivos de gravação |
 | Exploit de save, direto do cartão de memória | 🚧 Em desenvolvimento | Falta o nosso `boot.gci` |
 | Wii, no modo GameCube | 🚧 Em desenvolvimento | Falta o nosso aplicativo para o Homebrew Channel |
 
-- **✅ Testado:** ligou e rodou no nosso console.
+- **✅ Testado:** ligou e rodou em um console de verdade.
 - **🟡 Deve funcionar:** o aparelho abre um programa do cartão, e o nosso é do mesmo tipo que o do Swiss oficial. Na teoria serve, mas ainda não testamos.
 - **🚧 Em desenvolvimento:** o aparelho pede um arquivo próprio, que ainda não publicamos.
 
 **O seu está em desenvolvimento?** Na teoria dá para usar já: ligue com o Swiss oficial, vá até o `boot.dol` do MGR Cube OS no cartão SD e abra com **A**. Também não testamos esse caminho nesses aparelhos.
 
-**Onde ficam os jogos:** o suporte é o do Swiss oficial, na lista do [capítulo 17](#17-dispositivos-e-conectividade-suportados). Testamos com SD2SP2. SD Gecko, SD2SP1, IDE-EXI, M.2 Loader, GC Loader, FlippyDrive, Wiikey Fusion, WASP e WODE devem funcionar, sem teste nosso.
+**Onde ficam os jogos:** o suporte é o do Swiss oficial, na lista do [capítulo 17](#17-dispositivos-e-conectividade-suportados). Testamos com SD2SP2 e CUBE ODE. SD Gecko, SD2SP1, IDE-EXI, M.2 Loader, GC Loader, FlippyDrive, Wiikey Fusion, WASP e WODE devem funcionar, sem teste nosso.
 
 Testou em algum destes? Conte para nós, funcionando ou não.
 
 ### Com o Gerenciador (recomendado)
 
-1. Baixe o `MGR-Cube-OS-Gerenciador-0.3.32.exe` na [página de releases](https://github.com/maniaco007/MGR-Cube-OS/releases/latest) e abra. Não precisa instalar. O programa não tem assinatura digital, então o Windows pode avisar que não conhece o autor: confira antes o SHA-256 com o do `SHA256.txt` da release.
+1. Baixe o `MGR-Cube-OS-Gerenciador-0.3.35.exe` na [página de releases](https://github.com/maniaco007/MGR-Cube-OS/releases/latest) e abra. Não precisa instalar. O programa não tem assinatura digital, então o Windows pode avisar que não conhece o autor: confira antes o SHA-256 com o do `SHA256.txt` da release.
 2. Ponha o cartão no PC e escolha-o no alto da janela.
 3. Em **Jogos**, clique em **Adicionar pasta…** e escolha onde estão os seus jogos.
 4. Em **Sistema**, escolha como o seu console liga e marque **Gravar o MGR Cube OS no cartão**.
@@ -744,7 +750,7 @@ Testou em algum destes? Conte para nós, funcionando ou não.
 
 ### À mão
 
-Baixe o `MGR-Cube-OS-0.3.32-cartao.zip` da release e copie o conteúdo para a raiz do cartão. O `boot.dol` precisa ter o nome que o seu console procura:
+Baixe o `MGR-Cube-OS-0.3.35-cartao.zip` da release e copie o conteúdo para a raiz do cartão. O `boot.dol` precisa ter o nome que o seu console procura:
 
 | Como o console liga | Nome no cartão |
 |---|---|
@@ -753,7 +759,9 @@ Baixe o `MGR-Cube-OS-0.3.32-cartao.zip` da release e copie o conteúdo para a ra
 | FlippyDrive | `boot.dol` |
 | Action Replay com SDLoad | `AUTOEXEC.DOL` |
 
-Deixe também uma cópia como `boot.dol` na raiz: é ela que o reset dentro do jogo abre, junto com o `swiss/patches/apploader.img` do pacote. Depois, em Configurações → Todos os Jogos, ponha **Reset Dentro do Jogo** em **Apploader**. Os jogos vão em `games/` e os aplicativos em `apps/`.
+**CUBE ODE e GC Loader** usam outro pacote, o `MGR-Cube-OS-0.3.35-cartao-ode.zip`: copie o conteúdo para a raiz do cartão do aparelho, com o `boot.iso` no lugar do que estava lá. Guarde antes uma cópia do seu `boot.iso`. Nesses aparelhos, deixe **Reset Dentro do Jogo** em **Reboot**: o console reinicia pelo próprio `boot.iso`.
+
+Nos outros aparelhos, deixe também uma cópia como `boot.dol` na raiz: é ela que o reset dentro do jogo abre, junto com o `swiss/patches/apploader.img` do pacote. Depois, em Configurações → Todos os Jogos, ponha **Reset Dentro do Jogo** em **Apploader**. Os jogos vão em `games/` e os aplicativos em `apps/`.
 
 ### Atualizar
 
@@ -811,9 +819,11 @@ No console eles aparecem com capa, na pasta `apps`:
 
 ### Sistema
 
-Instala ou atualiza o MGR Cube OS com o nome que o seu console procura.
+Instala ou atualiza o MGR Cube OS com o nome que o seu console procura. Para CUBE ODE e GC Loader, escolha **GC Loader, CUBE ODE e compatíveis (boot.iso)**: o programa monta o `boot.iso` na hora, já com o seu tema.
 
-![Sistema](imagens/pt/gerenciador-sistema.png)
+| ![PicoBoot](imagens/pt/gerenciador-sistema.png) | ![CUBE ODE e GC Loader](imagens/pt/gerenciador-sistema-ode.png) |
+|---|---|
+| PicoBoot e outros modchips | CUBE ODE e GC Loader |
 
 ### Tema do Swiss
 
@@ -976,7 +986,8 @@ swiss/
 | B | Cancelar |
 | X | Configurações do jogo |
 | Y | Cheats |
-| Z | Favoritar este jogo |
+| START | Pôr ou tirar dos favoritos |
+| Z | Abrir este jogo ao ligar |
 | R | Verificar integridade do disco |
 | L | Abrir o manual (quando há) |
 

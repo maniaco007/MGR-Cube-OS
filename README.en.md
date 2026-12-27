@@ -11,7 +11,7 @@
 </p>
 
 <p align="center">
-  <b>Current version: 0.3.32</b> (system 1.4) · <a href="../../releases/latest">Download</a> · <a href="MANUAL.en.md">Wiki</a> · <a href="NOTAS.en.md">What changed</a>
+  <b>Current version: 0.3.35</b> (system 1.4) · <a href="../../releases/latest">Download</a> · <a href="MANUAL.en.md">Wiki</a> · <a href="NOTAS.en.md">What changed</a>
 </p>
 
 <p align="center">
@@ -24,7 +24,7 @@ A fork of [Swiss](https://github.com/emukidid/swiss-gc), the program that starts
 
 ## 📥 Install
 
-1. Download `MGR-Cube-OS-Gerenciador-0.3.32.exe` from the [latest release](../../releases/latest) and open it. Nothing to install. For English, open the **Idioma / Language** menu.
+1. Download `MGR-Cube-OS-Gerenciador-0.3.35.exe` from the [latest release](../../releases/latest) and open it. Nothing to install. For English, open the **Idioma / Language** menu.
 2. Put the SD card (FAT32 or exFAT) in the PC and pick it at the top of the window.
 3. On **Games**, add your folder. On **System**, choose how your console starts and tick **Write MGR Cube OS to the card**.
 4. On **Write to the card**, check the plan and write.
@@ -35,9 +35,9 @@ Rather copy the files by hand, or updating from an earlier version? See [Install
 
 | Status | Devices |
 |---|---|
-| ✅ Tested | PicoBoot (Pico RP2040) with SD2SP2 |
-| 🟡 Works in theory, untested by us | PicoBoot on other boards, KunaiGC, FlippyDrive, Action Replay with SDLoad and chips with gekkoboot (PicoLoader, Qoob, ViperGC) |
-| 🚧 In development | GC Loader, Wiikey Fusion, WASP, WODE, burned DVD, `boot.gci` for memory cards and Wii |
+| ✅ Tested | PicoBoot (Pico RP2040) with SD2SP2 and **CUBE ODE** |
+| 🟡 Works in theory, untested by us | GC Loader, PicoBoot on other boards, KunaiGC, FlippyDrive, Action Replay with SDLoad and chips with gekkoboot (PicoLoader, Qoob, ViperGC) |
+| 🚧 In development | Wiikey Fusion, WASP, WODE, burned DVD, `boot.gci` for memory cards and Wii |
 
 The goal is to cover every device that uses Swiss. See [the file for each one](MANUAL.en.md#which-devices-it-works-on).
 

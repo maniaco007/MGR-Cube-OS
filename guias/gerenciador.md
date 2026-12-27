@@ -41,7 +41,8 @@ Programa para Windows que prepara o cartão SD do GameCube para o MGR Cube OS, o
   seus jogos para a pasta que o emulador lê. No cartão, cada um fica em `apps/<pasta>`, com `default.dol` e `opening.bnr`: aparece
   com banner no Swiss e no cubeboot. Os que já estavam no cartão também podem ser editados.
 - **Sistema:** instala ou atualiza o Swiss com o nome que o seu console procura (`ipl.dol`, `KUNAIGC/ipl.dol`, `AUTOEXEC.DOL` ou `boot.dol`).
-  Vai junto o arquivo que o atalho de sair do jogo (A+Z+Start) usa para voltar ao Swiss. A página avisa
+  Para CUBE ODE e GC Loader, monta o `boot.iso` na hora, com o seu tema dentro.
+  Nos outros, vai junto o arquivo que o atalho de sair do jogo (A+Z+Start) usa para voltar ao Swiss. A página avisa
   quando falta no cartão o arquivo que liga o console.
 - **Tema do Swiss:** seis prontos, oito inspirados em jogos e até 48 seus no cartão. A tela do console aparece ao lado, com os seus jogos: clique numa parte dela para
   mudar a cor. Dá para trocar o texto do alto, o fundo, os desenhos, a música e os sons. O `.dol` com o tema é montado sozinho na hora de gravar;
